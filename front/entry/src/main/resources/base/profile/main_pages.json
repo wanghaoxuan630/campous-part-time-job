@@ -1,0 +1,13 @@
+{
+  "src": [
+    "pages/LoginPage",
+    "pages/MainPage",
+    "pages/JobListPage",
+    "pages/JobDetailPage",
+    "pages/MyApplicationsPage",
+    "pages/ResumePage",
+    "pages/ProfilePage",
+    "pages/RegisterPage",
+    "pages/JobDetailViewPage"
+  ]
+}

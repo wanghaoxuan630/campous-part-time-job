@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.back.mapper.JobApplicationMapper">
+
+    <insert id="insert" parameterType="com.example.back.entity.JobApplication">
+        INSERT INTO job_application(job_id, student_id, apply_time, status, remark)
+        VALUES (#{jobId}, #{studentId}, NOW(), #{status}, #{remark})
+    </insert>
+
+    <select id="findByStudentId" resultType="map">
+        SELECT
+        ja.id,
+        ja.job_id AS jobId,
+        ja.student_id AS studentId,
+        ja.apply_time AS applyTime,
+        ja.status,
+        ja.remark,
+        j.title AS jobTitle   <!-- ⭐ 联表查出兼职标题 -->
+        FROM job_application ja
+        LEFT JOIN job j ON ja.job_id = j.id
+        WHERE ja.student_id = #{studentId}
+        ORDER BY ja.apply_time DESC
+    </select>
+
+
+    <select id="findOne" resultType="com.example.back.entity.JobApplication">
+        SELECT * FROM job_application
+        WHERE job_id = #{jobId} AND student_id = #{studentId}
+            LIMIT 1
+    </select>
+
+</mapper>

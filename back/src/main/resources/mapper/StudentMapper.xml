@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.back.mapper.StudentMapper">
+
+    <!-- ⭐ 映射数据库字段到实体类字段 -->
+    <resultMap id="StudentMap" type="com.example.back.entity.Student">
+        <id column="id" property="id"/>
+        <result column="student_no" property="studentNo"/>
+        <result column="name" property="name"/>
+        <result column="password" property="password"/>
+        <result column="phone" property="phone"/>
+        <result column="created_at" property="createdAt"/>
+    </resultMap>
+
+    <!-- ⭐ 使用 resultMap，确保 studentNo 正确映射 -->
+    <select id="findByStudentNo" resultMap="StudentMap">
+        SELECT * FROM student WHERE student_no = #{studentNo}
+    </select>
+
+    <insert id="insert" parameterType="com.example.back.entity.Student">
+        INSERT INTO student(student_no, name, password, phone)
+        VALUES (#{studentNo}, #{name}, #{password}, #{phone})
+    </insert>
+
+</mapper>
